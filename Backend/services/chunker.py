@@ -1,7 +1,8 @@
 import re
 from typing import List, Dict
+from config import CHUNK_SIZE, CHUNK_OVERLAP
 
-def chunk_text(text: str, target_chunk_size: int = 450, overlap: int = 50) -> List[Dict]:
+def chunk_text(text: str, target_chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> List[Dict]:
     """
     Splits text into chunks respecting sentence boundaries with overlap.
     """
