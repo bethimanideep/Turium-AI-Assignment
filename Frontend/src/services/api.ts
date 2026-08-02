@@ -1,6 +1,6 @@
 import type { KnowledgeItem, QueryResponse, SourceType } from '../types/inbox';
 
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 export const apiService = {
   async healthCheck(): Promise<boolean> {
