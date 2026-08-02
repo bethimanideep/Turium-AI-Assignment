@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #090d16;
+    --bg-surface: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-blue: #0071e3;
+    --accent-blue-hover: #38bdf8;
+    --accent-purple: #818cf8;
+    --border-subtle: rgba(51, 65, 85, 0.7);
+    --border-medium: #334155;
+  }
+  
+  body {
+    background-color: #090d16;
+    color: #f8fafc;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, kbd, samp, pre {
+    font-family: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+  }
+}
+
+/* Glassmorphism Header Blur - Dark */
+.apple-header-blur {
+  background-color: rgba(9, 13, 22, 0.85);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+/* Radiant Dark Glass Cards */
+.apple-card {
+  background-color: #0f172a;
+  border: 1px solid rgba(51, 65, 85, 0.7);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-card-hover {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-card-hover:hover {
+  background-color: #131d31;
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 12px 36px -6px rgba(0, 113, 227, 0.18), 0 4px 12px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Dark Inputs */
+.apple-input {
+  background-color: #050811;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  color: #f8fafc;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-input:focus {
+  outline: none;
+  background-color: #0b1120;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Google Gemini Border Rolling Effect ────────────────────────
+   Technique: animate the conic-gradient FROM-angle via @property.
+   The container has overflow:hidden + padding:2px.
+   The ::before pseudo-element fills the whole container with the
+   rotating conic gradient. The inner .gemini-inner-box sits on top
+   with a solid background, covering the center — only the 2px
+   padding strip around the edge shows the gradient = the border.
+   Starting angle 270deg = bottom-center of the input.
+──────────────────────────────────────────────────────────────── */
+
+@property --gemini-angle {
+  syntax: '<angle>';
+  initial-value: 270deg;
+  inherits: false;
+}
+
+@keyframes spinGeminiBorder {
+  from { --gemini-angle: 270deg; }
+  to   { --gemini-angle: 630deg; }  /* 270 + 360 = one full loop */
+}
+
+.gemini-rolling-container {
+  --gemini-angle: 270deg;
+  position: relative;
+  padding: 2px;
+  border-radius: 1.125rem;   /* matches input corners */
+  overflow: hidden;
+  isolation: isolate;
+  /* Idle border — plain dark ring */
+  background: #334155;
+  transition: box-shadow 0.3s ease;
+}
+
+/* The rotating Google-color arc layer — always animating */
+.gemini-rolling-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--gemini-angle) at 50% 50%,
+    transparent    0deg,
+    transparent  298deg,
+    #4285F4      306deg,   /* Google Blue  */
+    #9B51E0      316deg,   /* Gemini Purple */
+    #EA4335      326deg,   /* Google Red   */
+    #FBBC05      336deg,   /* Google Yellow */
+    #34A853      346deg,   /* Google Green  */
+    transparent  354deg,
+    transparent  360deg
+  );
+  opacity: 1;
+  animation: spinGeminiBorder 3.5s linear infinite;
+  z-index: 0;
+}
+
+/* Soft outer glow — always animating */
+.gemini-rolling-container::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 1.65rem;
+  background: conic-gradient(
+    from var(--gemini-angle) at 50% 50%,
+    transparent    0deg,
+    transparent  295deg,
+    rgba(66,133,244,.5)   308deg,
+    rgba(155,81,224,.55)  318deg,
+    rgba(234,67,53,.5)    328deg,
+    rgba(251,188,5,.45)   338deg,
+    rgba(52,168,83,.45)   348deg,
+    transparent  356deg,
+    transparent  360deg
+  );
+  filter: blur(14px);
+  opacity: 0.7;
+  animation: spinGeminiBorder 3.5s linear infinite;
+  z-index: -1;
+}
+
+/* On focus/active — speed up slightly & add subtle box glow */
+.gemini-rolling-container:focus-within,
+.gemini-rolling-container.is-active {
+  background: #1e293b;
+  box-shadow: 0 8px 28px -8px rgba(66,133,244,.35);
+}
+
+.gemini-rolling-container:focus-within::before,
+.gemini-rolling-container.is-active::before {
+  animation-duration: 2.2s;
+}
+
+.gemini-rolling-container:focus-within::after,
+.gemini-rolling-container.is-active::after {
+  opacity: 1;
+  animation-duration: 2.2s;
+}
+
+/* The actual input wrapper — solid background, sits above the arc */
+.gemini-inner-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: #050811;
+  border-radius: 1rem;   /* container radius minus 2px padding */
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.gemini-inner-box:focus-within {
+  background: #06091a;
+}
+
+.gemini-prompt-input {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+}
+
+.gemini-prompt-input:focus {
+  outline: none;
+}
+
+.gemini-prompt-input:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+
+/* Primary Action Button */
+.apple-button-primary {
+  background: linear-gradient(135deg, #0077ed 0%, #0071e3 50%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 113, 227, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-button-primary:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0077ed 50%, #0071e3 100%);
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.45);
+  transform: translateY(-1px);
+}
+
+.apple-button-primary:active {
+  transform: translateY(0.5px) scale(0.98);
+  box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3);
+}
+
+/* Secondary Button */
+.apple-button-secondary {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apple-button-secondary:hover {
+  background-color: #334155;
+  border-color: rgba(100, 116, 139, 0.8);
+  color: #ffffff;
+}
+
+/* Hero Ambient Dark Background & Glows */
+.hero-gradient-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 113, 227, 0.15) 0%, rgba(99, 102, 241, 0.08) 50%, rgba(15, 23, 42, 0.95) 100%);
+}
+
+.hero-gradient-badge {
+  background: linear-gradient(135deg, rgba(0, 113, 227, 0.2) 0%, rgba(99, 102, 241, 0.25) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.subtle-blue-glow {
+  box-shadow: 0 0 60px -10px rgba(0, 113, 227, 0.22);
+}
+
+/* Shimmer Skeleton Loader - Dark */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 37%, #1e293b 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite ease-in-out;
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.18);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slideUp {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Custom Scrollbar - Dark */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
