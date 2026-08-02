@@ -216,6 +216,8 @@ curl -X DELETE http://localhost:8000/items/item-abc12345
 | `GROQ_API_KEY` | ✅ Yes | Groq API key for LLaMA-3.3-70b inference |
 | `GROQ_MODEL` | Optional | Groq model name (default: `llama-3.3-70b-versatile`) |
 | `LLM_PROVIDER` | Optional | LLM provider identifier (default: `gemini`) |
+| `CHUNK_SIZE` | Optional | Sentence-aware character window per chunk (default: `450`, max: `8000`) |
+| `CHUNK_OVERLAP` | Optional | Overlapping character boundary between adjacent chunks (default: `50`) |
 | `CHROMA_PERSIST_DIR` | Optional | ChromaDB storage path (default: `./chroma_db`) |
 
 ---
