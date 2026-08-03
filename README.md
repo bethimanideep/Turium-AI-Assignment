@@ -115,8 +115,6 @@ GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=llama-3.3-70b-versatile
 ```
 
-> ⚠️ **Never commit your `.env` file.** It is already listed in `.gitignore`.
-
 **Start the FastAPI server:**
 
 ```bash
@@ -125,8 +123,6 @@ venv/bin/uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 - API running at: **http://localhost:8000**
-- Swagger docs: **http://localhost:8000/docs**
-- ReDoc: **http://localhost:8000/redoc**
 
 ---
 
